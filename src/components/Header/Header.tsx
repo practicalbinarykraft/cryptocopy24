@@ -19,18 +19,22 @@ const languages: { id: Language; flagUrl: string; label: string }[] = [
   { id: 'en', flagUrl: 'https://flagcdn.com/w40/gb.png', label: 'English' },
 ]
 
-const navItems = [
-  { id: 'dashboard', label: 'Dashboard', hasDropdown: false },
-  { id: 'profile', label: 'Profile', hasDropdown: true },
-  { id: 'accounts', label: 'Accounts', hasDropdown: true },
-  { id: 'finance', label: 'Finance', hasDropdown: true },
-  { id: 'platform', label: 'Platform', hasDropdown: true },
+type NavItemId = 'dashboard' | 'profile' | 'accounts' | 'finance' | 'platform'
+
+const navItemsConfig: { id: NavItemId; hasDropdown: boolean }[] = [
+  { id: 'dashboard', hasDropdown: false },
+  { id: 'profile', hasDropdown: true },
+  { id: 'accounts', hasDropdown: true },
+  { id: 'finance', hasDropdown: true },
+  { id: 'platform', hasDropdown: true },
 ]
 
-const platformMenuItems: { id: PageType; label: string }[] = [
-  { id: 'trade', label: 'Trade' },
-  { id: 'signals', label: 'Signals' },
-  { id: 'top-traders', label: 'Top traders' },
+type PlatformMenuItem = 'trade' | 'signals' | 'topTraders'
+
+const platformMenuItemsConfig: { id: PageType; labelKey: PlatformMenuItem }[] = [
+  { id: 'trade', labelKey: 'trade' },
+  { id: 'signals', labelKey: 'signals' },
+  { id: 'top-traders', labelKey: 'topTraders' },
 ]
 
 interface HeaderProps {
@@ -81,13 +85,13 @@ function Header({ agentCount = 0, onOpenAgents, currentPage = 'trade', onNavigat
 
         {/* Navigation */}
         <nav className="nav-menu">
-          {navItems.map(item => (
+          {navItemsConfig.map(item => (
             <div key={item.id} className="nav-item-wrapper">
               <button 
                 className={`nav-item ${openDropdown === item.id ? 'active' : ''}`}
                 onClick={() => handleNavClick(item.id, item.hasDropdown)}
               >
-                {item.label}
+                {t.nav[item.id]}
                 {item.hasDropdown && (
                   openDropdown === item.id ? <ChevronUp size={14} /> : <ChevronDown size={14} />
                 )}
@@ -96,13 +100,13 @@ function Header({ agentCount = 0, onOpenAgents, currentPage = 'trade', onNavigat
               {/* Platform Dropdown */}
               {item.id === 'platform' && openDropdown === 'platform' && (
                 <div className="nav-dropdown">
-                  {platformMenuItems.map(menuItem => (
+                  {platformMenuItemsConfig.map(menuItem => (
                     <button
                       key={menuItem.id}
                       className="nav-dropdown-item"
                       onClick={() => handleDropdownItemClick(menuItem.id)}
                     >
-                      {menuItem.label}
+                      {t.nav[menuItem.labelKey]}
                     </button>
                   ))}
                 </div>

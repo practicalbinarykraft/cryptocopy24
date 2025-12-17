@@ -208,7 +208,7 @@ function BottomPanel() {
                 <thead>
                   <tr>
                     <th>#</th>
-                    <th>Time</th>
+                    <th>{t.positions.time}</th>
                     <th>{t.positions.symbol}</th>
                     <th>{t.positions.openPrice}</th>
                     <th>{t.positions.currentPrice}</th>
@@ -231,7 +231,7 @@ function BottomPanel() {
                       <td className="cell-price">{formatPrice(pos.openPrice)}</td>
                       <td className="cell-price">{formatPrice(pos.currentPrice)}</td>
                       <td className="cell-lot">{pos.lot.toFixed(2)}</td>
-                      <td className={`cell-type ${pos.type}`}>{pos.type}</td>
+                      <td className={`cell-type ${pos.type}`}>{pos.type === 'buy' ? t.positions.buy : t.positions.sell}</td>
                       <td className="cell-tp">
                         {pos.takeProfit ? (
                           <span className="editable-cell">✏️ {pos.takeProfit}</span>
@@ -266,7 +266,7 @@ function BottomPanel() {
                   <div className="position-card-header">
                     <div className="position-symbol-row">
                       <span className="position-symbol">{pos.symbol.replace('/', '')}</span>
-                      <span className={`position-type-badge ${pos.type}`}>{pos.type}</span>
+                      <span className={`position-type-badge ${pos.type}`}>{pos.type === 'buy' ? t.positions.buy : t.positions.sell}</span>
                     </div>
                     <button className="close-order-btn">{t.positions.close}</button>
                   </div>
@@ -274,7 +274,7 @@ function BottomPanel() {
                   {/* Row 1: Opening time, Opening price, Current price */}
                   <div className="position-card-row three-cols">
                     <div className="position-card-cell">
-                      <span className="cell-label">Time</span>
+                      <span className="cell-label">{t.positions.time}</span>
                       <span className="cell-value">{pos.openTime}</span>
                     </div>
                     <div className="position-card-cell">
@@ -310,7 +310,7 @@ function BottomPanel() {
                       </span>
                     </div>
                     <div className="position-card-cell">
-                      <a href="#" className="edit-link">Edit</a>
+                      <a href="#" className="edit-link">{t.positions.edit}</a>
                     </div>
                   </div>
 

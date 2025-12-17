@@ -76,6 +76,10 @@ export const translations = {
       swapSell: 'Swap sell',
       close: 'Закрыть',
       noOrders: 'Нет активных ордеров',
+      buy: 'покупка',
+      sell: 'продажа',
+      edit: 'Изм.',
+      time: 'Время',
     },
     // Asset Info
     asset: {
@@ -226,6 +230,10 @@ export const translations = {
       swapSell: 'Swap sell',
       close: 'Close',
       noOrders: 'No active orders',
+      buy: 'buy',
+      sell: 'sell',
+      edit: 'Edit',
+      time: 'Time',
     },
     // Asset Info
     asset: {

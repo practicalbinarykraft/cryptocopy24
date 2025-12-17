@@ -1,5 +1,6 @@
 import { Plus } from 'lucide-react'
 import { Agent } from '../../types/agent'
+import { useLanguage } from '../../context/LanguageContext'
 import './Sidebar.css'
 
 interface SidebarProps {
@@ -9,6 +10,8 @@ interface SidebarProps {
 }
 
 function Sidebar({ agents, onAddAgent, onSelectAgent }: SidebarProps) {
+  const { t } = useLanguage()
+  
   return (
     <aside className="sidebar">
       <div className="sidebar-logo">
@@ -32,7 +35,7 @@ function Sidebar({ agents, onAddAgent, onSelectAgent }: SidebarProps) {
         <button 
           className="add-agent-btn"
           onClick={onAddAgent}
-          title="Добавить агента"
+          title={t.agents.addAgent}
         >
           <div className="add-agent-btn-inner">
             <Plus size={22} />
