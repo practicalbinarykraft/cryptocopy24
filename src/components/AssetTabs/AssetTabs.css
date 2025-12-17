@@ -1,0 +1,92 @@
+/* ===== Asset Tabs Bar ===== */
+.asset-tabs-bar {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 8px 20px;
+  background-color: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-color);
+  overflow-x: auto;
+}
+
+.asset-tabs-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.asset-tabs-divider {
+  width: 1px;
+  height: 20px;
+  background-color: var(--border-color);
+  margin: 0 8px;
+  flex-shrink: 0;
+}
+
+.asset-tabs-scroll {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  cursor: grab;
+  user-select: none;
+}
+
+.asset-tabs-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.asset-tabs-scroll {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.asset-tabs-scroll.dragging {
+  cursor: grabbing;
+  scroll-behavior: auto;
+}
+
+/* Asset Tab */
+.asset-tab {
+  padding: 8px 14px;
+  border-radius: var(--border-radius);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+  background-color: var(--bg-tertiary);
+  white-space: nowrap;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.asset-tab:hover {
+  background-color: var(--bg-hover);
+}
+
+.asset-tab.active {
+  background-color: var(--accent-blue);
+  color: white;
+}
+
+.asset-tab.favorites-tab {
+  background-color: transparent;
+  color: var(--text-secondary);
+}
+
+.asset-tab.favorites-tab:hover {
+  color: var(--text-primary);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 992px) {
+  .asset-tabs-bar {
+    padding: 8px 12px;
+  }
+
+  .asset-tab {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+}
+

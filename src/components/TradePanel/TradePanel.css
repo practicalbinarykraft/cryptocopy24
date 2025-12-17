@@ -1,0 +1,367 @@
+/* ===== Trade Panel ===== */
+.trade-panel {
+  width: var(--trade-panel-width);
+  min-width: var(--trade-panel-width);
+  background-color: var(--bg-secondary);
+  border-left: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+/* Trade Form */
+.trade-form {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Order Type Selector */
+.order-type-selector {
+  display: flex;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+}
+
+.order-type-btn {
+  flex: 1;
+  padding: 12px 16px;
+  background-color: transparent;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: all 0.2s ease;
+  border: none;
+}
+
+.order-type-btn:first-child {
+  border-right: 1px solid var(--border-color);
+}
+
+.order-type-btn:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.order-type-btn.active {
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+/* Form Groups */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-label {
+  font-size: 13px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* Input with Arrows */
+.input-with-arrows {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  background-color: var(--bg-primary);
+}
+
+.input-with-arrows .form-input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+  font-size: 15px;
+  font-family: 'SF Mono', 'Consolas', monospace;
+  color: var(--text-primary);
+}
+
+/* Hide native number input spinners */
+.input-with-arrows .form-input[type="number"]::-webkit-outer-spin-button,
+.input-with-arrows .form-input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.input-with-arrows .form-input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+.input-with-arrows .form-input:focus {
+  outline: none;
+}
+
+.input-with-arrows .form-input:disabled {
+  color: var(--text-secondary);
+  cursor: not-allowed;
+}
+
+.input-with-arrows .form-input.placeholder-text {
+  color: var(--text-secondary);
+  font-family: inherit;
+}
+
+.input-suffix {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  padding: 0 12px;
+  font-size: 14px;
+  color: var(--text-secondary);
+  font-family: 'SF Mono', 'Consolas', monospace;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.arrow-buttons {
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--border-color);
+  flex-shrink: 0;
+  width: 36px;
+}
+
+.arrow-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: var(--text-secondary);
+  transition: all 0.15s ease;
+}
+
+.arrow-btn:first-child {
+  border-bottom: 1px solid var(--border-color);
+}
+
+.arrow-btn:hover:not(:disabled) {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.arrow-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* Small Input Variant */
+.input-with-arrows.small {
+  height: 40px;
+}
+
+.input-with-arrows.small .form-input {
+  padding: 8px 10px;
+  font-size: 13px;
+}
+
+.input-with-arrows.small .arrow-btn {
+  padding: 0 6px;
+}
+
+/* Slider Container */
+.slider-container {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.form-slider {
+  width: 100%;
+  height: 6px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--bg-tertiary);
+  border-radius: 3px;
+  cursor: pointer;
+  position: relative;
+}
+
+.form-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  background: var(--text-primary);
+  border: 3px solid var(--bg-secondary);
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.form-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+.slider-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+
+/* Balance Info */
+.balance-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 0;
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.balance-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.balance-info .balance-label {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.balance-info .balance-value {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+/* Trade Checkboxes */
+.trade-checkboxes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.trade-checkboxes .checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.trade-checkboxes .checkbox-label input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent-blue);
+  cursor: pointer;
+}
+
+.trade-checkboxes .checkbox-label span {
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+/* TP/SL Fields */
+.tpsl-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+  background-color: var(--bg-primary);
+  border-radius: var(--border-radius);
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+}
+
+.tpsl-row {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
+.tpsl-field {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tpsl-label {
+  font-size: 10px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tpsl-field .input-with-arrows {
+  width: 100%;
+}
+
+.tpsl-field .input-with-arrows .form-input {
+  min-width: 0;
+  padding: 8px;
+  font-size: 12px;
+}
+
+/* Trade Actions */
+.trade-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.trade-btn {
+  flex: 1;
+  padding: 14px;
+  border-radius: var(--border-radius);
+  font-weight: 600;
+  font-size: 15px;
+  transition: all 0.2s ease;
+}
+
+.trade-btn.buy {
+  background-color: var(--accent-green);
+  color: white;
+}
+
+.trade-btn.buy:hover {
+  background-color: var(--accent-green-hover);
+}
+
+.trade-btn.sell {
+  background-color: var(--accent-red);
+  color: white;
+}
+
+.trade-btn.sell:hover {
+  background-color: var(--accent-red-hover);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 992px) {
+  .trade-panel {
+    width: 100%;
+    min-width: 100%;
+    border-left: none;
+    border-top: 1px solid var(--border-color);
+    order: 2;
+  }
+  
+  .trade-actions {
+    position: sticky;
+    bottom: 0;
+    padding: 16px;
+    background-color: var(--bg-secondary);
+    margin: -16px;
+    margin-top: 0;
+  }
+
+  .tpsl-row {
+    flex-direction: column;
+    gap: 12px;
+  }
+}

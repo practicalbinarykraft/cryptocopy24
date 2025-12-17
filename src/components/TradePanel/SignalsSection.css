@@ -1,0 +1,46 @@
+/* ===== Signals Section ===== */
+.signals-section {
+  padding: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.signals-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px;
+  padding-bottom: 12px;
+  margin-bottom: 0;
+  background-color: var(--bg-secondary);
+  flex-shrink: 0;
+}
+
+.signals-header h3 {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.signals-count {
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--accent-blue);
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 600;
+  color: white;
+}
+
+.signals-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 16px 16px;
+  flex: 1;
+  overflow-y: auto;
+}
+

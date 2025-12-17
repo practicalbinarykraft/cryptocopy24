@@ -1,0 +1,1164 @@
+/* ===== Signals Page ===== */
+.signals-page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-primary);
+  min-height: calc(100vh - var(--header-height));
+  overflow-y: auto;
+}
+
+.signals-page-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 500px;
+  position: relative;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+/* ===== Filters Section ===== */
+.signals-filters {
+  width: calc(100% - 32px);
+  margin: 16px;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 16px 20px;
+}
+
+.filters-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.filters-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-right: 16px;
+  white-space: nowrap;
+}
+
+.filters-title svg {
+  color: var(--accent-blue);
+}
+
+/* Filter Dropdown */
+.filter-dropdown {
+  position: relative;
+}
+
+.filter-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.filter-btn:hover {
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.filter-btn.active {
+  background-color: var(--accent-blue-bg);
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+}
+
+.filter-coin-icon {
+  font-size: 14px;
+  color: var(--accent-gold);
+}
+
+.filter-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  min-width: 180px;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 8px;
+  box-shadow: var(--shadow-lg);
+  z-index: 100;
+  animation: fadeIn 0.15s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.filter-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  color: var(--text-primary);
+  text-align: left;
+  background-color: transparent;
+  transition: all 0.15s ease;
+}
+
+.filter-option:hover {
+  background-color: var(--bg-tertiary);
+}
+
+.filter-option.selected {
+  background-color: var(--accent-blue-bg);
+  color: var(--accent-blue);
+}
+
+.filter-option.risk-low:hover {
+  background-color: var(--accent-green-bg);
+}
+
+.filter-option.risk-medium:hover {
+  background-color: var(--accent-orange-bg);
+}
+
+.filter-option.risk-high:hover {
+  background-color: var(--accent-red-bg);
+}
+
+/* Reset Button */
+.filter-reset-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  background-color: var(--bg-tertiary);
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: all 0.2s ease;
+}
+
+.filter-reset-btn:hover {
+  background-color: var(--accent-red-bg);
+  color: var(--accent-red);
+}
+
+/* Active Filters Row - вторая строка под фильтрами */
+.active-filters-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-color);
+}
+
+.active-filters-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-right: 4px;
+}
+
+.filter-tag {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background-color: var(--accent-blue-bg);
+  border-radius: 20px;
+  font-size: 13px;
+  color: var(--accent-blue);
+}
+
+.filter-tag svg {
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.15s ease;
+}
+
+.filter-tag svg:hover {
+  opacity: 1;
+}
+
+/* Filter Right Section */
+.filters-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+/* Filter Results */
+.filter-results {
+  font-size: 13px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.filter-results strong {
+  color: var(--accent-blue);
+  font-weight: 600;
+}
+
+/* Notify Button */
+.notify-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  background-color: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.notify-btn:hover {
+  background-color: var(--accent-blue-bg);
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+}
+
+.notify-btn svg {
+  color: var(--accent-gold);
+}
+
+/* No Signals */
+.no-signals {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 60px 20px;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.no-signals svg {
+  opacity: 0.5;
+}
+
+.no-signals h3 {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.no-signals p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.no-signals .reset-btn {
+  padding: 12px 24px;
+  background-color: var(--accent-blue);
+  color: white;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.no-signals .reset-btn:hover {
+  background-color: var(--accent-blue-hover);
+}
+
+/* Signal Tags - Risk & Timeframe */
+.signal-tag.risk {
+  background-color: var(--bg-tertiary);
+}
+
+.signal-tag.risk.low {
+  background-color: var(--accent-green-bg);
+  color: var(--accent-green);
+}
+
+.signal-tag.risk.medium {
+  background-color: var(--accent-orange-bg);
+  color: var(--accent-orange);
+}
+
+.signal-tag.risk.high {
+  background-color: var(--accent-red-bg);
+  color: var(--accent-red);
+}
+
+.signal-tag.timeframe {
+  background-color: var(--bg-tertiary);
+}
+
+/* ===== Signal Detail Card ===== */
+.signal-detail-card {
+  width: 100%;
+  background-color: var(--bg-secondary);
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  border: 1px solid var(--border-color);
+}
+
+/* Agent Header */
+.signal-agent-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.agent-avatar-large {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--bg-tertiary), var(--bg-hover));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+
+.agent-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.agent-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.agent-name-large {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.agent-name-large:hover {
+  color: var(--accent-blue);
+}
+
+/* Tags */
+.signal-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.signal-tag {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.signal-tag.time {
+  color: var(--text-secondary);
+}
+
+.signal-tag .tag-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--accent-blue);
+}
+
+.signal-tag.direction.buy {
+  background-color: var(--accent-green-bg);
+  color: var(--accent-green);
+}
+
+.signal-tag.direction.sell {
+  background-color: var(--accent-red-bg);
+  color: var(--accent-red);
+}
+
+/* Description */
+.signal-description {
+  padding: 16px;
+  background-color: var(--bg-tertiary);
+  border-radius: 12px;
+}
+
+.signal-description p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+/* Chart Container */
+.signal-chart-container {
+  width: 100%;
+  height: 200px;
+  background-color: var(--bg-primary);
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+.chart-placeholder {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  padding: 20px;
+}
+
+.chart-candles {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 8px;
+  height: 100%;
+  padding-bottom: 40px;
+}
+
+.candle {
+  width: 16px;
+  border-radius: 2px;
+}
+
+.candle.green {
+  background-color: var(--accent-green);
+  height: 40px;
+}
+
+.candle.green.tall {
+  height: 70px;
+}
+
+.candle.red {
+  background-color: var(--accent-red);
+  height: 30px;
+}
+
+.candle.red.small {
+  height: 20px;
+}
+
+/* Chart Lines */
+.chart-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  border-style: dashed;
+  border-width: 1px 0 0 0;
+}
+
+.chart-line.tp-line {
+  top: 20px;
+  border-color: var(--accent-green);
+}
+
+.chart-line.sl-line {
+  bottom: 20px;
+  border-color: var(--accent-red);
+}
+
+.line-label {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.tp-line .line-label {
+  background-color: var(--accent-green-bg);
+  color: var(--accent-green);
+}
+
+.sl-line .line-label {
+  background-color: var(--accent-red-bg);
+  color: var(--accent-red);
+}
+
+.line-value {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.tp-line .line-value {
+  color: var(--accent-green);
+}
+
+.sl-line .line-value {
+  color: var(--accent-red);
+}
+
+/* Price Marker */
+.chart-price-marker {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.price-badge {
+  display: inline-block;
+  padding: 6px 10px;
+  background-color: var(--accent-blue);
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 4px 0 0 4px;
+}
+
+/* Trade Info */
+.signal-trade-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  background-color: var(--bg-tertiary);
+  border-radius: 12px;
+}
+
+.trade-amount {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.amount-icon {
+  font-size: 18px;
+}
+
+.amount-value {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--accent-green);
+}
+
+.trade-targets {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.target {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.target.tp strong {
+  color: var(--accent-green);
+}
+
+.target.sl strong {
+  color: var(--accent-red);
+}
+
+/* Action Buttons */
+.signal-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.action-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 24px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.action-btn.skip {
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+.action-btn.skip:hover {
+  background-color: var(--bg-hover);
+}
+
+.action-btn.trade.buy {
+  background-color: var(--accent-green);
+  color: white;
+}
+
+.action-btn.trade.buy:hover {
+  background-color: var(--accent-green-hover);
+}
+
+.action-btn.trade.sell {
+  background-color: var(--accent-red);
+  color: white;
+}
+
+.action-btn.trade.sell:hover {
+  background-color: var(--accent-red-hover);
+}
+
+/* Signal Counter */
+.signal-counter {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* ===== Swipe Hints ===== */
+.swipe-hints {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  transform: translateY(-50%);
+  display: flex;
+  justify-content: space-between;
+  padding: 0 20px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.swipe-hint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 20px;
+  border-radius: 16px;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all 0.2s ease;
+}
+
+.swipe-hint.left {
+  background-color: var(--accent-red-bg);
+  color: var(--accent-red);
+}
+
+.swipe-hint.right {
+  background-color: var(--accent-green-bg);
+  color: var(--accent-green);
+}
+
+.swipe-hint.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.swipe-hint span {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Swipe Card States */
+.signal-detail-card {
+  cursor: grab;
+  user-select: none;
+  position: relative;
+  z-index: 2;
+}
+
+.signal-detail-card:active {
+  cursor: grabbing;
+}
+
+.signal-detail-card.swiping-left {
+  border-color: var(--accent-red);
+}
+
+.signal-detail-card.swiping-right {
+  border-color: var(--accent-green);
+}
+
+/* Swipe Instruction */
+.swipe-instruction {
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-muted);
+  padding: 8px;
+  border-top: 1px solid var(--border-color);
+  margin-top: -8px;
+}
+
+/* ===== Confirm Modal ===== */
+.confirm-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+  animation: fadeIn 0.2s ease;
+}
+
+.confirm-modal {
+  width: 100%;
+  max-width: 420px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background-color: var(--bg-secondary);
+  border-radius: 20px;
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.confirm-modal-header {
+  text-align: center;
+  padding: 20px 24px 12px;
+}
+
+.confirm-modal-header h2 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.confirm-subtitle {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.confirm-modal-body {
+  padding: 0 20px 16px;
+}
+
+/* Signal Info in Modal */
+.confirm-signal-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px;
+  background-color: var(--bg-tertiary);
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+
+.confirm-agent {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.confirm-avatar {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--bg-hover), var(--bg-active));
+  border-radius: 50%;
+  font-size: 20px;
+}
+
+.confirm-agent-name {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.confirm-direction {
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.confirm-direction.buy {
+  background-color: var(--accent-green-bg);
+  color: var(--accent-green);
+}
+
+.confirm-direction.sell {
+  background-color: var(--accent-red-bg);
+  color: var(--accent-red);
+}
+
+/* Trade Parameters */
+.confirm-params {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.confirm-param {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  background-color: var(--bg-tertiary);
+  border-radius: 8px;
+}
+
+.param-label {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.param-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.param-value.tp {
+  color: var(--accent-green);
+}
+
+.param-value.sl {
+  color: var(--accent-red);
+}
+
+/* Modal Actions */
+.confirm-modal-actions {
+  display: flex;
+  gap: 10px;
+  padding: 12px 20px 20px;
+}
+
+.confirm-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.confirm-btn.cancel {
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.confirm-btn.cancel:hover {
+  background-color: var(--bg-hover);
+}
+
+.confirm-btn.confirm.buy {
+  background-color: var(--accent-green);
+  color: white;
+}
+
+.confirm-btn.confirm.buy:hover {
+  background-color: var(--accent-green-hover);
+}
+
+.confirm-btn.confirm.sell {
+  background-color: var(--accent-red);
+  color: white;
+}
+
+.confirm-btn.confirm.sell:hover {
+  background-color: var(--accent-red-hover);
+}
+
+/* ===== Investment Section ===== */
+.invest-section {
+  margin-top: 12px;
+  padding: 14px;
+  background-color: var(--bg-tertiary);
+  border-radius: 10px;
+}
+
+.invest-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.invest-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.invest-margin {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+/* Input Row */
+.invest-input-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.invest-input-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 0 12px;
+  transition: border-color 0.2s ease;
+}
+
+.invest-input-wrapper:focus-within {
+  border-color: var(--accent-blue);
+}
+
+.invest-input {
+  flex: 1;
+  padding: 10px 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  background: transparent;
+  border: none;
+  outline: none;
+  -moz-appearance: textfield;
+}
+
+.invest-input::-webkit-outer-spin-button,
+.invest-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.invest-currency {
+  font-size: 14px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.invest-percent {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--accent-blue);
+  min-width: 50px;
+  text-align: right;
+}
+
+/* Slider */
+.invest-slider-wrapper {
+  position: relative;
+  height: 20px;
+  margin-bottom: 12px;
+}
+
+.invest-slider {
+  position: absolute;
+  width: 100%;
+  height: 24px;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.slider-track {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 100%;
+  height: 6px;
+  background-color: var(--bg-hover);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.slider-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-blue), var(--accent-green));
+  border-radius: 3px;
+  transition: width 0.1s ease;
+}
+
+/* Percent Buttons */
+.invest-percent-btns {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.percent-btn {
+  flex: 1;
+  padding: 8px 6px;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: all 0.2s ease;
+}
+
+.percent-btn:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.percent-btn.active {
+  background-color: var(--accent-blue-bg);
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+}
+
+/* PnL Display */
+.invest-pnl {
+  display: flex;
+  gap: 8px;
+}
+
+.pnl-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  background-color: var(--bg-secondary);
+  border-radius: 6px;
+}
+
+.pnl-label {
+  font-size: 10px;
+  color: var(--text-secondary);
+}
+
+.pnl-value {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.pnl-item.profit .pnl-value {
+  color: var(--accent-green);
+}
+
+.pnl-item.loss .pnl-value {
+  color: var(--accent-red);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .signals-page {
+    padding: 16px;
+  }
+
+  .filters-row {
+    gap: 6px;
+  }
+
+  .filter-btn {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+
+  .filter-btn span:not(.filter-coin-icon) {
+    display: none;
+  }
+
+  .filter-menu {
+    min-width: 160px;
+  }
+
+  .active-filters {
+    gap: 6px;
+  }
+
+  .filter-tag {
+    padding: 4px 10px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  .signals-page {
+    padding: 12px;
+  }
+
+  .signal-detail-card {
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .signal-tags {
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .signal-tag {
+    padding: 6px 10px;
+    font-size: 11px;
+  }
+
+  .action-btn {
+    padding: 14px 16px;
+    font-size: 14px;
+  }
+
+  .filter-btn {
+    padding: 8px 10px;
+    font-size: 12px;
+    gap: 4px;
+  }
+
+  .filter-btn svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .filter-btn svg:last-child {
+    display: none;
+  }
+
+  .swipe-instruction {
+    font-size: 11px;
+  }
+}
+

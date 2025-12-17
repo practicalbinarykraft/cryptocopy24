@@ -1,0 +1,157 @@
+/* ===== Asset Info Bar ===== */
+.asset-info-bar {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 12px 20px;
+  background-color: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* Asset Picker */
+.asset-picker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: var(--border-radius);
+  transition: background-color 0.2s ease;
+}
+
+.asset-picker:hover {
+  background-color: var(--bg-hover);
+}
+
+.asset-icon {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+  border-radius: 50%;
+  font-size: 14px;
+}
+
+.asset-symbol {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.asset-chevron {
+  color: var(--text-secondary);
+}
+
+/* Favorite Button */
+.favorite-btn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  transition: all 0.2s ease;
+}
+
+.favorite-btn:hover {
+  color: var(--accent-gold);
+}
+
+.favorite-btn.active {
+  color: var(--accent-gold);
+}
+
+/* Price Info */
+.asset-price-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.asset-current-price {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.asset-current-price.positive {
+  color: var(--accent-green);
+}
+
+.asset-current-price.negative {
+  color: var(--accent-red);
+}
+
+.asset-change {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.asset-change.positive {
+  color: var(--accent-red);
+}
+
+.asset-change.negative {
+  color: var(--accent-red);
+}
+
+/* Stats */
+.asset-stats {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-left: auto;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.stat-value {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1200px) {
+  .asset-stats {
+    gap: 16px;
+  }
+
+  .stat-item:nth-child(n+5) {
+    display: none;
+  }
+}
+
+@media (max-width: 992px) {
+  .asset-info-bar {
+    padding: 10px 16px;
+    gap: 12px;
+  }
+
+  .asset-stats {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .asset-info-bar {
+    padding: 8px 12px;
+  }
+
+  .asset-price-info {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 8px;
+  }
+}
+

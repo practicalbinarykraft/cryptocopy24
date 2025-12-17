@@ -1,0 +1,98 @@
+/* Mobile Bottom Navigation */
+.mobile-nav {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 70px;
+  background-color: var(--bg-secondary);
+  border-top: 1px solid var(--border-color);
+  z-index: 1000;
+  padding: 8px 0;
+  padding-bottom: env(safe-area-inset-bottom, 8px);
+}
+
+.mobile-nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.mobile-nav-icon {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  border-radius: 50%;
+  transition: all 0.2s ease;
+}
+
+/* Trade button - центральная кнопка с акцентом */
+.mobile-nav-icon.trade-icon {
+  width: 50px;
+  height: 50px;
+  background-color: var(--bg-tertiary);
+  border: 2px solid var(--border-color);
+  margin-top: -20px;
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.mobile-nav-item.active .mobile-nav-icon {
+  color: var(--text-primary);
+}
+
+.mobile-nav-item.active .mobile-nav-icon.trade-icon {
+  background-color: var(--bg-active);
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+}
+
+.mobile-nav-label {
+  font-size: 11px;
+  color: var(--text-secondary);
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.mobile-nav-item.active .mobile-nav-label {
+  color: var(--text-primary);
+}
+
+/* Показываем только на мобильных */
+@media (max-width: 992px) {
+  .mobile-nav {
+    display: flex;
+  }
+  
+  /* Добавляем отступ снизу для контента */
+  .main-content {
+    padding-bottom: 80px;
+  }
+}
+
+@media (max-width: 600px) {
+  .mobile-nav {
+    height: 64px;
+  }
+  
+  .mobile-nav-icon.trade-icon {
+    width: 44px;
+    height: 44px;
+    margin-top: -16px;
+  }
+  
+  .mobile-nav-label {
+    font-size: 10px;
+  }
+}
+

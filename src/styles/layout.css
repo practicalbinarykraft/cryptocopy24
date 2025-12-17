@@ -1,0 +1,256 @@
+/* ===== Main Layout ===== */
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+}
+
+.main-content {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.center-section {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+  min-width: 0;
+}
+
+/* ===== Content Wrapper ===== */
+.content-grid {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow-y: auto;
+  gap: 0;
+}
+
+/* ===== First Screen: Chart + Trade Panel ===== */
+.first-screen {
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  padding-bottom: 0;
+}
+
+.chart-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-width: 0;
+  background-color: var(--bg-primary);
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+}
+
+.trade-panel-area {
+  width: var(--trade-panel-width);
+  min-width: var(--trade-panel-width);
+  background-color: var(--bg-secondary);
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+}
+
+/* ===== Second Screen: Positions + Signals ===== */
+.second-screen {
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+}
+
+/* Mobile section tabs - hidden on desktop */
+.mobile-section-tabs {
+  display: none;
+}
+
+.bottom-area {
+  flex: 1;
+  max-height: 600px;
+  background-color: var(--bg-secondary);
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+}
+
+.signals-area {
+  width: var(--trade-panel-width);
+  min-width: var(--trade-panel-width);
+  max-height: 600px;
+  background-color: var(--bg-secondary);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Top Bar для trade panel */
+.trade-panel-top-bar {
+  min-height: 70px;
+  background-color: var(--bg-primary);
+  border-bottom: 1px solid var(--border-color);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  border-radius: 12px 12px 0 0;
+}
+
+.balance-info-header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.balance-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.balance-label-header {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.balance-value-header {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+  font-family: 'SF Mono', 'Consolas', monospace;
+}
+
+.balance-value-header.highlight {
+  color: var(--accent-purple);
+  font-weight: 600;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1200px) {
+  :root {
+    --trade-panel-width: 280px;
+  }
+}
+
+@media (max-width: 992px) {
+  :root {
+    --sidebar-width: 0px;
+    --trade-panel-width: 100%;
+    --mobile-padding: 12px;
+    --mobile-gap: 8px;
+  }
+
+  /* Отступ снизу для мобильной навигации */
+  .content-grid {
+    padding-bottom: 80px;
+    gap: var(--mobile-gap);
+  }
+
+  .first-screen {
+    flex-direction: column;
+    min-height: auto;
+    gap: var(--mobile-gap);
+    padding: var(--mobile-padding);
+    padding-bottom: 0;
+  }
+
+  .chart-area {
+    min-height: 400px;
+  }
+
+  .trade-panel-area {
+    width: 100%;
+    min-width: 100%;
+    border-left: none;
+  }
+
+  .trade-panel-top-bar {
+    display: none;
+  }
+
+  .second-screen {
+    flex-direction: column;
+    padding: var(--mobile-padding);
+    padding-top: 0;
+    gap: var(--mobile-gap);
+  }
+
+  /* Мобильные табы для переключения */
+  .mobile-section-tabs {
+    display: flex;
+    gap: 0;
+    background-color: var(--bg-tertiary);
+    border-radius: var(--border-radius-lg);
+    padding: 4px;
+    border: 1px solid var(--border-color);
+  }
+
+  .mobile-section-tab {
+    flex: 1;
+    padding: 12px 16px;
+    background: transparent;
+    border: none;
+    border-radius: var(--border-radius);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .mobile-section-tab.active {
+    background-color: var(--accent-blue);
+    color: white;
+  }
+
+  .mobile-section-tab:not(.active):hover {
+    color: var(--text-primary);
+    background-color: var(--bg-hover);
+  }
+
+  /* Показывать/скрывать секции */
+  .bottom-area.mobile-hidden,
+  .signals-area.mobile-hidden {
+    display: none !important;
+  }
+
+  .bottom-area.mobile-active,
+  .signals-area.mobile-active {
+    display: block !important;
+  }
+
+  .bottom-area {
+    flex: none;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .signals-area {
+    width: 100%;
+    min-width: 100%;
+    border-left: none;
+    border-top: none;
+    max-height: none;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --header-height: 48px;
+  }
+}
+
+
