@@ -169,6 +169,117 @@
   box-shadow: var(--shadow-sm);
 }
 
+/* ===== Install App Button ===== */
+.install-app-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  background-color: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.install-app-btn:hover {
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+  border-color: var(--text-muted);
+}
+
+/* ===== Language Selector ===== */
+.lang-selector {
+  position: relative;
+}
+
+.lang-flag-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 36px;
+  background-color: var(--bg-tertiary);
+  border-radius: var(--border-radius);
+  transition: all 0.2s ease;
+  cursor: pointer;
+  overflow: hidden;
+  padding: 4px;
+}
+
+.lang-flag-btn:hover {
+  background-color: var(--bg-hover);
+}
+
+.flag-img {
+  width: 28px;
+  height: 20px;
+  object-fit: cover;
+  border-radius: 3px;
+}
+
+.flag-img-small {
+  width: 24px;
+  height: 16px;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+.lang-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-md);
+  padding: 4px;
+  min-width: 150px;
+  z-index: 100;
+  animation: fadeInLang 0.15s ease;
+}
+
+@keyframes fadeInLang {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.lang-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  color: var(--text-primary);
+  background-color: transparent;
+  transition: all 0.15s ease;
+  text-align: left;
+}
+
+.lang-option:hover {
+  background-color: var(--bg-tertiary);
+}
+
+.lang-option.active {
+  background-color: var(--accent-blue-bg);
+  color: var(--accent-blue);
+}
+
+.lang-label {
+  font-weight: 500;
+}
+
 /* ===== Responsive ===== */
 @media (max-width: 992px) {
   .nav-menu {

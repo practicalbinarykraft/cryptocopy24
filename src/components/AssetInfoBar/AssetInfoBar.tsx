@@ -1,5 +1,6 @@
 import { Star, ChevronDown } from 'lucide-react'
 import { Asset } from '../../data/assets'
+import { useLanguage } from '../../context/LanguageContext'
 import './AssetInfoBar.css'
 
 interface AssetInfoBarProps {
@@ -8,6 +9,7 @@ interface AssetInfoBarProps {
 }
 
 function AssetInfoBar({ selectedAsset, onToggleAssetSelector }: AssetInfoBarProps) {
+  const { t } = useLanguage()
   const formatPrice = (price: number) => {
     return price.toLocaleString('ru-RU', { 
       minimumFractionDigits: 2, 
@@ -55,31 +57,31 @@ function AssetInfoBar({ selectedAsset, onToggleAssetSelector }: AssetInfoBarProp
       {/* Stats */}
       <div className="asset-stats">
         <div className="stat-item">
-          <span className="stat-label">Minimal (24h)</span>
+          <span className="stat-label">{t.asset.minimal24h}</span>
           <span className="stat-value">{formatPrice(assetStats.minimal24h)}</span>
         </div>
         <div className="stat-item">
-          <span className="stat-label">Maximal (24h)</span>
+          <span className="stat-label">{t.asset.maximal24h}</span>
           <span className="stat-value">{formatPrice(assetStats.maximal24h)}</span>
         </div>
         <div className="stat-item">
-          <span className="stat-label">Account (live)</span>
+          <span className="stat-label">{t.asset.account}</span>
           <span className="stat-value">{assetStats.accountId}</span>
         </div>
         <div className="stat-item">
-          <span className="stat-label">Swap buy</span>
+          <span className="stat-label">{t.positions.swapBuy}</span>
           <span className="stat-value">{assetStats.swapBuy}</span>
         </div>
         <div className="stat-item">
-          <span className="stat-label">Swap sell</span>
+          <span className="stat-label">{t.positions.swapSell}</span>
           <span className="stat-value">{assetStats.swapSell}</span>
         </div>
         <div className="stat-item">
-          <span className="stat-label">Spread (pips)</span>
+          <span className="stat-label">{t.asset.spread}</span>
           <span className="stat-value">{assetStats.spread}</span>
         </div>
         <div className="stat-item">
-          <span className="stat-label">Leverage</span>
+          <span className="stat-label">{t.asset.leverage}</span>
           <span className="stat-value">{assetStats.leverage}</span>
         </div>
       </div>

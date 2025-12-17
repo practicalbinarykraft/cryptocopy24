@@ -1,12 +1,8 @@
 import { useState } from 'react'
 import { ArrowUpDown, X, History } from 'lucide-react'
+import { useLanguage } from '../../context/LanguageContext'
 import OrderHistoryModal from './OrderHistoryModal'
 import './BottomPanel.css'
-
-const tabs = [
-  { id: 'active', label: 'Active orders' },
-  { id: 'limits', label: 'Order limits' },
-]
 
 // Mock данные для позиций
 const mockPositions = [
@@ -135,9 +131,15 @@ const balanceInfo = {
 }
 
 function BottomPanel() {
+  const { t } = useLanguage()
   const [activeTab, setActiveTab] = useState('active')
   const [positions] = useState(mockPositions)
   const [isHistoryOpen, setIsHistoryOpen] = useState(false)
+
+  const tabs = [
+    { id: 'active', label: t.positions.activeOrders },
+    { id: 'limits', label: t.positions.orderLimits },
+  ]
 
   const formatPrice = (price: number | null) => {
     if (price === null) return '-'
@@ -149,29 +151,29 @@ function BottomPanel() {
       {/* Balance Header */}
       <div className="balance-header">
         <div className="balance-item">
-          <span className="balance-label">Balance:</span>
+          <span className="balance-label">{t.positions.balance}:</span>
           <span className="balance-value">{balanceInfo.balance} $</span>
         </div>
         <div className="balance-item">
-          <span className="balance-label">Credit:</span>
+          <span className="balance-label">{t.positions.credit}:</span>
           <span className="balance-value">{balanceInfo.credit} $</span>
         </div>
         <div className="balance-item">
-          <span className="balance-label">Equity:</span>
+          <span className="balance-label">{t.positions.equity}:</span>
           <span className="balance-value">{balanceInfo.equity} $</span>
         </div>
         <div className="balance-item">
-          <span className="balance-label">Margin:</span>
+          <span className="balance-label">{t.positions.margin}:</span>
           <span className="balance-value">{balanceInfo.margin} $</span>
         </div>
         <div className="balance-item">
-          <span className="balance-label">Free margin:</span>
+          <span className="balance-label">{t.positions.freeMargin}:</span>
           <span className={`balance-value ${balanceInfo.freeMargin < 0 ? 'negative' : ''}`}>
             {balanceInfo.freeMargin} $
           </span>
         </div>
         <div className="balance-item">
-          <span className="balance-label">Profit:</span>
+          <span className="balance-label">{t.positions.profit}:</span>
           <span className={`balance-value ${balanceInfo.profit < 0 ? 'negative' : 'positive'}`}>
             {balanceInfo.profit} $
           </span>
@@ -206,18 +208,18 @@ function BottomPanel() {
                 <thead>
                   <tr>
                     <th>#</th>
-                    <th>Opening time</th>
-                    <th>Symbol</th>
-                    <th>Opening price</th>
-                    <th>Current price</th>
-                    <th>Lot</th>
-                    <th>Buy/Sell</th>
+                    <th>Time</th>
+                    <th>{t.positions.symbol}</th>
+                    <th>{t.positions.openPrice}</th>
+                    <th>{t.positions.currentPrice}</th>
+                    <th>{t.positions.volume}</th>
+                    <th>{t.positions.type}</th>
                     <th>Take Profit</th>
                     <th>Stop Loss</th>
                     <th>Swap</th>
                     <th>Spread</th>
-                    <th>Profit</th>
-                    <th>Close</th>
+                    <th>{t.positions.profit}</th>
+                    <th>{t.positions.close}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -266,21 +268,21 @@ function BottomPanel() {
                       <span className="position-symbol">{pos.symbol.replace('/', '')}</span>
                       <span className={`position-type-badge ${pos.type}`}>{pos.type}</span>
                     </div>
-                    <button className="close-order-btn">Close order</button>
+                    <button className="close-order-btn">{t.positions.close}</button>
                   </div>
 
                   {/* Row 1: Opening time, Opening price, Current price */}
                   <div className="position-card-row three-cols">
                     <div className="position-card-cell">
-                      <span className="cell-label">Opening time</span>
+                      <span className="cell-label">Time</span>
                       <span className="cell-value">{pos.openTime}</span>
                     </div>
                     <div className="position-card-cell">
-                      <span className="cell-label">Opening price</span>
+                      <span className="cell-label">{t.positions.openPrice}</span>
                       <span className="cell-value">{formatPrice(pos.openPrice)}</span>
                     </div>
                     <div className="position-card-cell">
-                      <span className="cell-label">Current price</span>
+                      <span className="cell-label">{t.positions.currentPrice}</span>
                       <span className="cell-value">{formatPrice(pos.currentPrice)}</span>
                     </div>
                   </div>
@@ -288,15 +290,15 @@ function BottomPanel() {
                   {/* Row 2: Lot, Investments, Profit, TP/SL, Edit */}
                   <div className="position-card-row five-cols">
                     <div className="position-card-cell">
-                      <span className="cell-label">Lot:</span>
+                      <span className="cell-label">{t.positions.volume}:</span>
                       <span className="cell-value">{pos.lot}</span>
                     </div>
                     <div className="position-card-cell">
-                      <span className="cell-label">Investments:</span>
+                      <span className="cell-label">{t.trade.investmentAmount}:</span>
                       <span className="cell-value">{(pos.lot * pos.openPrice * 0.001).toFixed(2)}</span>
                     </div>
                     <div className="position-card-cell">
-                      <span className="cell-label">Profit:</span>
+                      <span className="cell-label">{t.positions.profit}:</span>
                       <span className={`cell-value ${pos.profit >= 0 ? 'positive' : 'negative'}`}>
                         {pos.profit >= 0 ? pos.profit.toFixed(2) : pos.profit.toFixed(2)}
                       </span>
@@ -319,11 +321,11 @@ function BottomPanel() {
                       <span className="cell-value">-</span>
                     </div>
                     <div className="position-card-cell">
-                      <span className="cell-label">Swap buy:</span>
+                      <span className="cell-label">{t.positions.swapBuy}:</span>
                       <span className="cell-value">-</span>
                     </div>
                     <div className="position-card-cell">
-                      <span className="cell-label">Swap sell:</span>
+                      <span className="cell-label">{t.positions.swapSell}:</span>
                       <span className="cell-value">-</span>
                     </div>
                   </div>
@@ -336,7 +338,7 @@ function BottomPanel() {
             <div className="empty-icon">
               <ArrowUpDown size={32} />
             </div>
-            <p className="empty-text">No open positions</p>
+            <p className="empty-text">{t.positions.noOrders}</p>
           </div>
         )}
       </div>

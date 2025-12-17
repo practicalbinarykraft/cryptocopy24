@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { X, Bot, MessageCircle } from 'lucide-react'
 import { Agent } from '../../types/agent'
 import { availableAgents } from '../../data/agents'
+import { useLanguage } from '../../context/LanguageContext'
 import './MobileAgentSheet.css'
 
 interface MobileAgentSheetProps {
@@ -19,6 +20,7 @@ function MobileAgentSheet({
   onAddAgent,
   onOpenChat 
 }: MobileAgentSheetProps) {
+  const { t } = useLanguage()
   const [view, setView] = useState<'list' | 'marketplace'>('list')
   
   if (!isOpen) return null
@@ -46,7 +48,7 @@ function MobileAgentSheet({
         
         {/* Header */}
         <div className="sheet-header">
-          <h3>AI Агенты</h3>
+          <h3>AI Agents</h3>
           <button className="sheet-close" onClick={onClose}>
             <X size={20} />
           </button>
@@ -58,13 +60,13 @@ function MobileAgentSheet({
             className={`sheet-tab ${view === 'list' ? 'active' : ''}`}
             onClick={() => setView('list')}
           >
-            Мои агенты ({activeAgents.length})
+            {t.agents.myAgents} ({activeAgents.length})
           </button>
           <button 
             className={`sheet-tab ${view === 'marketplace' ? 'active' : ''}`}
             onClick={() => setView('marketplace')}
           >
-            Маркетплейс
+            {t.agents.marketplace}
           </button>
         </div>
 
@@ -92,12 +94,12 @@ function MobileAgentSheet({
             ) : (
               <div className="empty-agents">
                 <Bot size={48} />
-                <p>У вас пока нет агентов</p>
+                <p>{t.agents.noAgents}</p>
                 <button 
                   className="add-agent-btn"
                   onClick={() => setView('marketplace')}
                 >
-                  Выбрать агента
+                  {t.agents.selectAgent}
                 </button>
               </div>
             )
@@ -120,9 +122,9 @@ function MobileAgentSheet({
                     </span>
                   </div>
                   {activeAgentIds.includes(agent.id) ? (
-                    <span className="agent-badge added">Добавлен</span>
+                    <span className="agent-badge added">{t.agents.added}</span>
                   ) : (
-                    <span className="agent-badge add">Добавить</span>
+                    <span className="agent-badge add">{t.agents.addAgent}</span>
                   )}
                 </div>
               ))}

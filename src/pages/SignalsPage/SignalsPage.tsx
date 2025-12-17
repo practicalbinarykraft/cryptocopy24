@@ -1,6 +1,7 @@
 import { useState, useRef, useMemo } from 'react'
 import { Clock, TrendingUp, TrendingDown, X, ArrowUpRight, Check, ChevronDown, Filter, Bot, Zap, Clock3, AlertTriangle, Bell } from 'lucide-react'
 import { signals, Signal, uniqueAgents, uniquePairs, RiskLevel, TimeFrame } from '../../data/signals'
+import { useLanguage } from '../../context/LanguageContext'
 import './SignalsPage.css'
 
 // Типы для фильтров
@@ -15,6 +16,8 @@ interface Filters {
 }
 
 function SignalsPage() {
+  const { t } = useLanguage()
+  
   // Фильтры
   const [filters, setFilters] = useState<Filters>({
     agent: null,
@@ -201,7 +204,7 @@ function SignalsPage() {
         <div className="filters-row">
           <div className="filters-title">
             <Filter size={18} />
-            Фильтры
+            {t.filters.title}
           </div>
 
           {/* Agent Filter */}
@@ -211,7 +214,7 @@ function SignalsPage() {
               onClick={() => setActiveDropdown(activeDropdown === 'agent' ? null : 'agent')}
             >
               <Bot size={16} />
-              {filters.agent || 'Агент'}
+              {filters.agent || t.filters.agent}
               <ChevronDown size={14} />
             </button>
             {activeDropdown === 'agent' && (
@@ -220,7 +223,7 @@ function SignalsPage() {
                   className={`filter-option ${!filters.agent ? 'selected' : ''}`}
                   onClick={() => updateFilter('agent', null)}
                 >
-                  Все агенты
+                  {t.filters.allAgents}
                 </button>
                 {uniqueAgents.map(agent => (
                   <button
@@ -244,8 +247,8 @@ function SignalsPage() {
               {filters.direction === 'buy' ? <TrendingUp size={16} /> : 
                filters.direction === 'sell' ? <TrendingDown size={16} /> : 
                <TrendingUp size={16} />}
-              {filters.direction === 'all' ? 'Направление' : 
-               filters.direction === 'buy' ? 'Лонг' : 'Шорт'}
+              {filters.direction === 'all' ? t.filters.direction : 
+               filters.direction === 'buy' ? t.filters.long : t.filters.short}
               <ChevronDown size={14} />
             </button>
             {activeDropdown === 'direction' && (
@@ -254,19 +257,19 @@ function SignalsPage() {
                   className={`filter-option ${filters.direction === 'all' ? 'selected' : ''}`}
                   onClick={() => updateFilter('direction', 'all')}
                 >
-                  Все направления
+                  {t.filters.allDirections}
                 </button>
                 <button 
                   className={`filter-option ${filters.direction === 'buy' ? 'selected' : ''}`}
                   onClick={() => updateFilter('direction', 'buy')}
                 >
-                  <TrendingUp size={14} /> Лонг
+                  <TrendingUp size={14} /> {t.filters.long}
                 </button>
                 <button 
                   className={`filter-option ${filters.direction === 'sell' ? 'selected' : ''}`}
                   onClick={() => updateFilter('direction', 'sell')}
                 >
-                  <TrendingDown size={14} /> Шорт
+                  <TrendingDown size={14} /> {t.filters.short}
                 </button>
               </div>
             )}
@@ -279,7 +282,7 @@ function SignalsPage() {
               onClick={() => setActiveDropdown(activeDropdown === 'pair' ? null : 'pair')}
             >
               <span className="filter-coin-icon">₿</span>
-              {filters.pair ? filters.pair.replace('USDT', '') : 'Пара'}
+              {filters.pair ? filters.pair.replace('USDT', '') : t.filters.pair}
               <ChevronDown size={14} />
             </button>
             {activeDropdown === 'pair' && (
@@ -288,7 +291,7 @@ function SignalsPage() {
                   className={`filter-option ${!filters.pair ? 'selected' : ''}`}
                   onClick={() => updateFilter('pair', null)}
                 >
-                  Все пары
+                  {t.filters.allPairs}
                 </button>
                 {uniquePairs.map(pair => (
                   <button
@@ -310,9 +313,9 @@ function SignalsPage() {
               onClick={() => setActiveDropdown(activeDropdown === 'risk' ? null : 'risk')}
             >
               <AlertTriangle size={16} />
-              {filters.riskLevel === 'low' ? 'Низкий' : 
-               filters.riskLevel === 'medium' ? 'Средний' : 
-               filters.riskLevel === 'high' ? 'Высокий' : 'Риск'}
+              {filters.riskLevel === 'low' ? t.filters.lowRisk : 
+               filters.riskLevel === 'medium' ? t.filters.mediumRisk : 
+               filters.riskLevel === 'high' ? t.filters.highRisk : t.filters.risk}
               <ChevronDown size={14} />
             </button>
             {activeDropdown === 'risk' && (
@@ -321,25 +324,25 @@ function SignalsPage() {
                   className={`filter-option ${!filters.riskLevel ? 'selected' : ''}`}
                   onClick={() => updateFilter('riskLevel', null)}
                 >
-                  Любой риск
+                  {t.filters.anyRisk}
                 </button>
                 <button 
                   className={`filter-option risk-low ${filters.riskLevel === 'low' ? 'selected' : ''}`}
                   onClick={() => updateFilter('riskLevel', 'low')}
                 >
-                  🟢 Низкий
+                  🟢 {t.filters.lowRisk}
                 </button>
                 <button 
                   className={`filter-option risk-medium ${filters.riskLevel === 'medium' ? 'selected' : ''}`}
                   onClick={() => updateFilter('riskLevel', 'medium')}
                 >
-                  🟡 Средний
+                  🟡 {t.filters.mediumRisk}
                 </button>
                 <button 
                   className={`filter-option risk-high ${filters.riskLevel === 'high' ? 'selected' : ''}`}
                   onClick={() => updateFilter('riskLevel', 'high')}
                 >
-                  🔴 Высокий
+                  🔴 {t.filters.highRisk}
                 </button>
               </div>
             )}
@@ -352,9 +355,9 @@ function SignalsPage() {
               onClick={() => setActiveDropdown(activeDropdown === 'timeframe' ? null : 'timeframe')}
             >
               <Clock3 size={16} />
-              {filters.timeFrame === 'short' ? 'Краткосрочные' : 
-               filters.timeFrame === 'medium' ? 'Среднесрочные' : 
-               filters.timeFrame === 'long' ? 'Долгосрочные' : 'Срок'}
+              {filters.timeFrame === 'short' ? t.filters.shortTerm : 
+               filters.timeFrame === 'medium' ? t.filters.mediumTerm : 
+               filters.timeFrame === 'long' ? t.filters.longTerm : t.filters.timeframe}
               <ChevronDown size={14} />
             </button>
             {activeDropdown === 'timeframe' && (
@@ -363,25 +366,25 @@ function SignalsPage() {
                   className={`filter-option ${!filters.timeFrame ? 'selected' : ''}`}
                   onClick={() => updateFilter('timeFrame', null)}
                 >
-                  Любой срок
+                  {t.filters.anyTimeframe}
                 </button>
                 <button 
                   className={`filter-option ${filters.timeFrame === 'short' ? 'selected' : ''}`}
                   onClick={() => updateFilter('timeFrame', 'short')}
                 >
-                  <Zap size={14} /> Краткосрочные
+                  <Zap size={14} /> {t.filters.shortTerm}
                 </button>
                 <button 
                   className={`filter-option ${filters.timeFrame === 'medium' ? 'selected' : ''}`}
                   onClick={() => updateFilter('timeFrame', 'medium')}
                 >
-                  <Clock3 size={14} /> Среднесрочные
+                  <Clock3 size={14} /> {t.filters.mediumTerm}
                 </button>
                 <button 
                   className={`filter-option ${filters.timeFrame === 'long' ? 'selected' : ''}`}
                   onClick={() => updateFilter('timeFrame', 'long')}
                 >
-                  <TrendingUp size={14} /> Долгосрочные
+                  <TrendingUp size={14} /> {t.filters.longTerm}
                 </button>
               </div>
             )}
@@ -391,18 +394,18 @@ function SignalsPage() {
           {hasActiveFilters && (
             <button className="filter-reset-btn" onClick={resetFilters}>
               <X size={14} />
-              Сбросить
+              {t.filters.reset}
             </button>
           )}
 
           {/* Right section */}
           <div className="filters-right">
             <div className="filter-results">
-              Сигналов: <strong>{filteredSignals.length}</strong>
+              {t.filters.signalsCount}: <strong>{filteredSignals.length}</strong>
             </div>
             <button className="notify-btn">
               <Bell size={16} />
-              Оповестить
+              {t.filters.notify}
             </button>
           </div>
         </div>
@@ -410,7 +413,7 @@ function SignalsPage() {
         {/* Active Filters Tags - вторая строка */}
         {hasActiveFilters && (
           <div className="active-filters-row">
-            <span className="active-filters-label">Активные:</span>
+            <span className="active-filters-label">{t.signalsPage.active}:</span>
             {filters.agent && (
               <span className="filter-tag">
                 {signals.find(s => s.agentName === filters.agent)?.agentAvatar} {filters.agent}
@@ -419,7 +422,7 @@ function SignalsPage() {
             )}
             {filters.direction !== 'all' && (
               <span className="filter-tag">
-                {filters.direction === 'buy' ? '↑ Лонг' : '↓ Шорт'}
+                {filters.direction === 'buy' ? `↑ ${t.filters.long}` : `↓ ${t.filters.short}`}
                 <X size={12} onClick={() => updateFilter('direction', 'all')} />
               </span>
             )}
@@ -431,15 +434,15 @@ function SignalsPage() {
             )}
             {filters.riskLevel && (
               <span className="filter-tag">
-                {filters.riskLevel === 'low' ? '🟢 Низкий риск' : 
-                 filters.riskLevel === 'medium' ? '🟡 Средний риск' : '🔴 Высокий риск'}
+                {filters.riskLevel === 'low' ? `🟢 ${t.filters.lowRisk}` : 
+                 filters.riskLevel === 'medium' ? `🟡 ${t.filters.mediumRisk}` : `🔴 ${t.filters.highRisk}`}
                 <X size={12} onClick={() => updateFilter('riskLevel', null)} />
               </span>
             )}
             {filters.timeFrame && (
               <span className="filter-tag">
-                {filters.timeFrame === 'short' ? '⚡ Краткосрочный' : 
-                 filters.timeFrame === 'medium' ? '⏱ Среднесрочный' : '📈 Долгосрочный'}
+                {filters.timeFrame === 'short' ? `⚡ ${t.filters.shortTerm}` : 
+                 filters.timeFrame === 'medium' ? `⏱ ${t.filters.mediumTerm}` : `📈 ${t.filters.longTerm}`}
                 <X size={12} onClick={() => updateFilter('timeFrame', null)} />
               </span>
             )}
@@ -451,9 +454,9 @@ function SignalsPage() {
         {filteredSignals.length === 0 ? (
           <div className="no-signals">
             <Filter size={48} />
-            <h3>Сигналов не найдено</h3>
-            <p>Попробуйте изменить параметры фильтрации</p>
-            <button className="reset-btn" onClick={resetFilters}>Сбросить фильтры</button>
+            <h3>{t.signalsPage.noSignals}</h3>
+            <p>{t.signalsPage.tryChangeFilters}</p>
+            <button className="reset-btn" onClick={resetFilters}>{t.signalsPage.resetFilters}</button>
           </div>
         ) : currentSignal ? (
           <>
@@ -461,11 +464,11 @@ function SignalsPage() {
             <div className="swipe-hints">
               <div className={`swipe-hint left ${swipeDirection === 'left' ? 'active' : ''}`}>
                 <X size={32} />
-                <span>Пропустить</span>
+                <span>{t.signalsPage.skip}</span>
               </div>
               <div className={`swipe-hint right ${swipeDirection === 'right' ? 'active' : ''}`}>
                 <Check size={32} />
-                <span>Открыть</span>
+                <span>{t.signalsPage.confirmTrade}</span>
               </div>
             </div>
 
@@ -495,7 +498,7 @@ function SignalsPage() {
               <div className="signal-tags">
                 <span className="signal-tag time">
                   <Clock size={14} />
-                  2 часа назад
+                  2h ago
                 </span>
                 <span className="signal-tag asset">
                   <span className="tag-dot"></span>
@@ -505,12 +508,12 @@ function SignalsPage() {
                   {currentSignal.direction === 'buy' ? (
                     <>
                       <TrendingUp size={14} />
-                      Лонг
+                      {t.filters.long}
                     </>
                   ) : (
                     <>
                       <TrendingDown size={14} />
-                      Шорт
+                      {t.filters.short}
                     </>
                   )}
                 </span>
@@ -582,20 +585,20 @@ function SignalsPage() {
 
               {/* Swipe instruction */}
               <div className="swipe-instruction">
-                ← Свайпни влево чтобы пропустить | Вправо чтобы открыть →
+                {t.signalsPage.swipeHint}
               </div>
 
               {/* Action Buttons */}
               <div className="signal-actions">
                 <button className="action-btn skip" onClick={handleSkip}>
-                  Пропустить
+                  {t.signalsPage.skip}
                   <X size={18} />
                 </button>
                 <button 
                   className={`action-btn trade ${currentSignal.direction}`}
                   onClick={handleTrade}
                 >
-                  {currentSignal.direction === 'buy' ? 'Лонг' : 'Шорт'}
+                  {currentSignal.direction === 'buy' ? t.filters.long : t.filters.short}
                   <ArrowUpRight size={18} />
                 </button>
               </div>
@@ -632,6 +635,7 @@ const FREE_MARGIN = 300 // Свободная маржа пользовател�
 const PERCENT_BUTTONS = [5, 10, 20, 50, 100]
 
 function ConfirmTradeModal({ signal, onConfirm, onCancel }: ConfirmTradeModalProps) {
+  const { t } = useLanguage()
   const [investAmount, setInvestAmount] = useState(15) // 5% по умолчанию
   const [inputValue, setInputValue] = useState('15.00')
 
@@ -691,8 +695,8 @@ function ConfirmTradeModal({ signal, onConfirm, onCancel }: ConfirmTradeModalPro
     <div className="confirm-modal-overlay" onClick={onCancel}>
       <div className="confirm-modal" onClick={e => e.stopPropagation()}>
         <div className="confirm-modal-header">
-          <h2>Открыть сделку?</h2>
-          <p className="confirm-subtitle">Проверьте параметры перед открытием</p>
+          <h2>{t.signalsPage.openTrade}</h2>
+          <p className="confirm-subtitle">{t.signalsPage.checkParams}</p>
         </div>
 
         <div className="confirm-modal-body">
@@ -703,26 +707,26 @@ function ConfirmTradeModal({ signal, onConfirm, onCancel }: ConfirmTradeModalPro
               <span className="confirm-agent-name">{signal.agentName}</span>
             </div>
             <span className={`confirm-direction ${signal.direction}`}>
-              {signal.direction === 'buy' ? 'ЛОНГ ↑' : 'ШОРТ ↓'}
+              {signal.direction === 'buy' ? `${t.filters.long.toUpperCase()} ↑` : `${t.filters.short.toUpperCase()} ↓`}
             </span>
           </div>
 
           {/* Trade Parameters */}
           <div className="confirm-params">
             <div className="confirm-param">
-              <span className="param-label">Пара</span>
+              <span className="param-label">{t.filters.pair}</span>
               <span className="param-value">{signal.pair}</span>
             </div>
             <div className="confirm-param">
-              <span className="param-label">Цена входа</span>
+              <span className="param-label">{t.signals.entryPrice}</span>
               <span className="param-value">{formatPrice(signal.entry)}</span>
             </div>
             <div className="confirm-param">
-              <span className="param-label">Take Profit</span>
+              <span className="param-label">{t.trade.takeProfit}</span>
               <span className="param-value tp">{formatPrice(signal.takeProfit)} (+{tpPercent}%)</span>
             </div>
             <div className="confirm-param">
-              <span className="param-label">Stop Loss</span>
+              <span className="param-label">{t.trade.stopLoss}</span>
               <span className="param-value sl">{formatPrice(signal.stopLoss)} ({slPercent}%)</span>
             </div>
           </div>
@@ -730,8 +734,8 @@ function ConfirmTradeModal({ signal, onConfirm, onCancel }: ConfirmTradeModalPro
           {/* Investment Amount Section */}
           <div className="invest-section">
             <div className="invest-header">
-              <span className="invest-label">Сумма инвестиции</span>
-              <span className="invest-margin">Свободная маржа: {FREE_MARGIN} USDT</span>
+              <span className="invest-label">{t.trade.investmentAmount}</span>
+              <span className="invest-margin">{t.trade.freeMargin}: {FREE_MARGIN} USDT</span>
             </div>
 
             {/* Input + Slider */}
@@ -787,11 +791,11 @@ function ConfirmTradeModal({ signal, onConfirm, onCancel }: ConfirmTradeModalPro
             {/* Potential PnL */}
             <div className="invest-pnl">
               <div className="pnl-item profit">
-                <span className="pnl-label">Потенциальная прибыль</span>
+                <span className="pnl-label">{t.trade.potentialProfit}</span>
                 <span className="pnl-value">+{potentialProfit} USDT</span>
               </div>
               <div className="pnl-item loss">
-                <span className="pnl-label">Потенциальный убыток</span>
+                <span className="pnl-label">{t.trade.potentialLoss}</span>
                 <span className="pnl-value">-{potentialLoss} USDT</span>
               </div>
             </div>
@@ -801,11 +805,11 @@ function ConfirmTradeModal({ signal, onConfirm, onCancel }: ConfirmTradeModalPro
         <div className="confirm-modal-actions">
           <button className="confirm-btn cancel" onClick={onCancel}>
             <X size={18} />
-            Отмена
+            {t.signalsPage.cancel}
           </button>
           <button className={`confirm-btn confirm ${signal.direction}`} onClick={() => onConfirm(investAmount)}>
             <Check size={18} />
-            Открыть сделку
+            {t.signalsPage.confirmTrade}
           </button>
         </div>
       </div>

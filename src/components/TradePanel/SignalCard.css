@@ -99,6 +99,10 @@
   opacity: 0.9;
 }
 
+.copy-signal-btn.copied {
+  background-color: var(--accent-blue);
+}
+
 /* Progress Bar */
 .signal-progress-container {
   display: flex;

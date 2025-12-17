@@ -1,6 +1,8 @@
 import { useState } from 'react'
-import { ChevronDown, ChevronUp, Copy } from 'lucide-react'
+import { ChevronDown, ChevronUp, Copy, Check } from 'lucide-react'
 import { Signal } from '../../data/signals'
+import { useTrade } from '../../context/TradeContext'
+import { useLanguage } from '../../context/LanguageContext'
 import './SignalCard.css'
 
 interface SignalCardProps {
@@ -9,6 +11,15 @@ interface SignalCardProps {
 
 function SignalCard({ signal }: SignalCardProps) {
   const [isExpanded, setIsExpanded] = useState(false)
+  const [isCopied, setIsCopied] = useState(false)
+  const { copySignal } = useTrade()
+  const { t } = useLanguage()
+
+  const handleCopySignal = () => {
+    copySignal(signal)
+    setIsCopied(true)
+    setTimeout(() => setIsCopied(false), 2000)
+  }
 
   const formatPrice = (price: number) => {
     return price.toLocaleString('ru-RU', { maximumFractionDigits: 1 })
@@ -54,11 +65,14 @@ function SignalCard({ signal }: SignalCardProps) {
         </div>
         <div className="signal-header-right">
           <span className={`signal-direction ${signal.direction}`}>
-            {signal.direction === 'buy' ? 'ПОКУПКА ↑' : 'ПРОДАЖА ↓'}
+            {signal.direction === 'buy' ? `${t.signals.buy} ↑` : `${t.signals.sell} ↓`}
           </span>
-          <button className="copy-signal-btn">
-            <Copy size={12} />
-            Копировать
+          <button 
+            className={`copy-signal-btn ${isCopied ? 'copied' : ''}`}
+            onClick={handleCopySignal}
+          >
+            {isCopied ? <Check size={12} /> : <Copy size={12} />}
+            {isCopied ? t.signals.copied : t.signals.copy}
           </button>
         </div>
       </div>
@@ -90,19 +104,19 @@ function SignalCard({ signal }: SignalCardProps) {
       {/* Price Comparison */}
       <div className="signal-comparison">
         <div className="comparison-table">
-          <span className="comparison-header">Цена входа</span>
+          <span className="comparison-header">{t.signals.entryPrice}</span>
           <span className="comparison-arrow-cell"></span>
-          <span className="comparison-header right">Текущая цена</span>
+          <span className="comparison-header right">{t.signals.currentPrice}</span>
           
           <span className="price-entry">{formatPrice(signal.entry)}</span>
           <span className="price-arrow">→</span>
           <span className="price-current">{formatPrice(signal.price)}</span>
         </div>
         <div className={`price-delta ${isDeltaPositive ? 'positive' : 'negative'}`}>
-          <span className="delta-label">Текущая прибыль:</span> {priceDelta >= 0 ? '+' : ''}{priceDeltaPercent}%
+          <span className="delta-label">{t.signals.currentProfit}:</span> {priceDelta >= 0 ? '+' : ''}{priceDeltaPercent}%
         </div>
         <div className="comparison-potential">
-          <span className="potential-label">💰 Потенциал</span>
+          <span className="potential-label">💰 {t.signals.potential}</span>
           <span className="potential-value">+{potentialProfit}%</span>
         </div>
       </div>
@@ -125,15 +139,15 @@ function SignalCard({ signal }: SignalCardProps) {
           {/* Stats */}
           <div className="signal-stats">
             <div className="signal-stat">
-              <span className="stat-label">Всего</span>
+              <span className="stat-label">{t.signals.total}</span>
               <span className="stat-value">{signal.stats.total}</span>
             </div>
             <div className="signal-stat">
-              <span className="stat-label">Выигр.</span>
+              <span className="stat-label">{t.signals.wins}</span>
               <span className="stat-value wins">{signal.stats.wins}</span>
             </div>
             <div className="signal-stat">
-              <span className="stat-label">Проигр.</span>
+              <span className="stat-label">{t.signals.losses}</span>
               <span className="stat-value losses">{signal.stats.losses}</span>
             </div>
           </div>
@@ -141,15 +155,15 @@ function SignalCard({ signal }: SignalCardProps) {
           {/* Risk Info */}
           <div className="signal-risk-info">
             <div className="risk-row">
-              <span className="risk-label">Риск:</span>
+              <span className="risk-label">{t.signals.risk}:</span>
               <span className="risk-value negative">{signal.risk}%</span>
             </div>
             <div className="risk-row">
-              <span className="risk-label">Прибыль:</span>
+              <span className="risk-label">{t.signals.profit}:</span>
               <span className="risk-value positive">{signal.profit}%</span>
             </div>
             <div className="risk-row">
-              <span className="risk-label">Риск/Прибыль:</span>
+              <span className="risk-label">{t.signals.riskReward}:</span>
               <span className="risk-value">{signal.riskReward}</span>
             </div>
           </div>
@@ -157,7 +171,7 @@ function SignalCard({ signal }: SignalCardProps) {
           {/* Unlock Button */}
           {signal.isLocked && (
             <button className="unlock-signal-btn">
-              Подробная аналитика
+              {t.signals.detailedAnalytics}
             </button>
           )}
         </div>
@@ -169,9 +183,9 @@ function SignalCard({ signal }: SignalCardProps) {
         onClick={() => setIsExpanded(!isExpanded)}
       >
         {isExpanded ? (
-          <>Скрыть <ChevronUp size={14} /></>
+          <>{t.signals.showLess} <ChevronUp size={14} /></>
         ) : (
-          <>Подробнее <ChevronDown size={14} /></>
+          <>{t.signals.showMore} <ChevronDown size={14} /></>
         )}
       </button>
     </div>

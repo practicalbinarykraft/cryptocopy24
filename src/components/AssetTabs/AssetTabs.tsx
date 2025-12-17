@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { Asset, assets } from '../../data/assets'
+import { useLanguage } from '../../context/LanguageContext'
 import './AssetTabs.css'
 
 interface AssetTabsProps {
@@ -11,6 +12,7 @@ interface AssetTabsProps {
 const favoriteSymbols = ['XRP', 'BTC', 'SOL', 'DOGE', 'ETH', 'BNB', 'USD', 'EUR', 'SAND']
 
 function AssetTabs({ selectedAsset, onSelectAsset }: AssetTabsProps) {
+  const { t } = useLanguage()
   const scrollRef = useRef<HTMLDivElement>(null)
   const [isDragging, setIsDragging] = useState(false)
   const [startX, setStartX] = useState(0)
@@ -65,7 +67,7 @@ function AssetTabs({ selectedAsset, onSelectAsset }: AssetTabsProps) {
   return (
     <div className="asset-tabs-bar">
       <button className="asset-tab favorites-tab">
-        Favorites
+        {t.asset.favorites}
       </button>
       <div className="asset-tabs-divider"></div>
       <div 

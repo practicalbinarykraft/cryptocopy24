@@ -9,12 +9,14 @@ import AgentModal from './components/AgentModal/AgentModal'
 import AgentChat from './components/AgentChat/AgentChat'
 import MobileAgentSheet from './components/MobileAgentSheet/MobileAgentSheet'
 import SignalsPage from './pages/SignalsPage/SignalsPage'
+import { useLanguage } from './context/LanguageContext'
 import { Agent } from './types/agent'
 import './styles/layout.css'
 
 export type PageType = 'trade' | 'signals' | 'top-traders'
 
 function App() {
+  const { t } = useLanguage()
   // Текущая страница
   const [currentPage, setCurrentPage] = useState<PageType>('trade')
   // Активные агенты (добавленные в сайдбар)
@@ -77,11 +79,11 @@ function App() {
                 <div className="trade-panel-top-bar">
                   <div className="balance-info-header">
                     <div className="balance-item-header">
-                      <span className="balance-label-header">Баланс:</span>
+                      <span className="balance-label-header">{t.trade.balance}:</span>
                       <span className="balance-value-header">1,000 USDT</span>
                     </div>
                     <div className="balance-item-header">
-                      <span className="balance-label-header">Свободная маржа:</span>
+                      <span className="balance-label-header">{t.trade.freeMargin}:</span>
                       <span className="balance-value-header">300 USDT</span>
                     </div>
                   </div>
@@ -98,13 +100,13 @@ function App() {
                   className={`mobile-section-tab ${mobileTab === 'positions' ? 'active' : ''}`}
                   onClick={() => setMobileTab('positions')}
                 >
-                  Позиции
+                  {t.positions.activeOrders}
                 </button>
                 <button 
                   className={`mobile-section-tab ${mobileTab === 'signals' ? 'active' : ''}`}
                   onClick={() => setMobileTab('signals')}
                 >
-                  Сигналы AI
+                  {t.signals.title}
                 </button>
               </div>
               

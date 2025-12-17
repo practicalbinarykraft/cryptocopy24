@@ -6,7 +6,7 @@ export const availableAgents: Agent[] = [
     name: 'Trend Driven',
     avatar: '🤖',
     description: 'Торговый агент стремится ловить тренды в BTCUSD, используя индикаторы EMA, SMA и ADX.',
-    community: 'Walbi community',
+    community: 'community',
     stats: {
       volume: '515 тыс.',
       traders: '2,2 тыс.',
@@ -19,7 +19,7 @@ export const availableAgents: Agent[] = [
     name: 'Macro Reflex',
     avatar: '🧠',
     description: 'Анализирует макроэкономические данные для принятия торговых решений.',
-    community: 'Walbi community',
+    community: 'community',
     stats: {
       volume: '205 тыс.',
       traders: '860',
@@ -32,7 +32,7 @@ export const availableAgents: Agent[] = [
     name: 'Anti Crowd',
     avatar: '🎭',
     description: 'Контрарианская стратегия, торгует против толпы.',
-    community: 'Walbi community',
+    community: 'community',
     stats: {
       volume: '150 тыс.',
       traders: '520',

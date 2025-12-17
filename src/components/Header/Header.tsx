@@ -5,11 +5,19 @@ import {
   ChevronUp,
   Bot,
   Sun,
-  Moon
+  Moon,
+  Download
 } from 'lucide-react'
 import { useTheme } from '../../context/ThemeContext'
+import { useLanguage } from '../../context/LanguageContext'
+import { Language } from '../../i18n/translations'
 import { PageType } from '../../App'
 import './Header.css'
+
+const languages: { id: Language; flagUrl: string; label: string }[] = [
+  { id: 'ru', flagUrl: 'https://flagcdn.com/w40/ru.png', label: 'Русский' },
+  { id: 'en', flagUrl: 'https://flagcdn.com/w40/gb.png', label: 'English' },
+]
 
 const navItems = [
   { id: 'dashboard', label: 'Dashboard', hasDropdown: false },
@@ -34,7 +42,21 @@ interface HeaderProps {
 
 function Header({ agentCount = 0, onOpenAgents, currentPage = 'trade', onNavigate }: HeaderProps) {
   const { theme, toggleTheme } = useTheme()
+  const { language, setLanguage, t } = useLanguage()
   const [openDropdown, setOpenDropdown] = useState<string | null>(null)
+  const [showLangMenu, setShowLangMenu] = useState(false)
+
+  const currentLanguage = languages.find(l => l.id === language)
+
+  const handleLanguageChange = (langId: Language) => {
+    setLanguage(langId)
+    setShowLangMenu(false)
+  }
+
+  const handleInstallApp = () => {
+    // PWA install logic
+    console.log('Install web app')
+  }
 
   const handleNavClick = (itemId: string, hasDropdown: boolean) => {
     if (hasDropdown) {
@@ -103,24 +125,57 @@ function Header({ agentCount = 0, onOpenAgents, currentPage = 'trade', onNavigat
           </button>
         )}
 
+        {/* Install Web App Button */}
+        <button className="install-app-btn" onClick={handleInstallApp}>
+          <Download size={16} />
+          <span>{t.header.installApp}</span>
+        </button>
+
         {/* Theme Toggle */}
         <div className="theme-toggle">
           <button 
             className={`theme-btn ${theme === 'light' ? 'active' : ''}`}
             onClick={() => toggleTheme()}
-            title="Светлая тема"
           >
             <Sun size={16} />
-            <span>Light</span>
+            <span>{t.header.light}</span>
           </button>
           <button 
             className={`theme-btn ${theme === 'dark' ? 'active' : ''}`}
             onClick={() => toggleTheme()}
-            title="Тёмная тема"
           >
             <Moon size={16} />
-            <span>Dark</span>
+            <span>{t.header.dark}</span>
           </button>
+        </div>
+
+        {/* Language Selector */}
+        <div className="lang-selector">
+          <button 
+            className="lang-flag-btn"
+            onClick={() => setShowLangMenu(!showLangMenu)}
+          >
+            <img 
+              src={currentLanguage?.flagUrl} 
+              alt={currentLanguage?.label}
+              className="flag-img"
+            />
+          </button>
+          
+          {showLangMenu && (
+            <div className="lang-dropdown">
+              {languages.map(lang => (
+                <button
+                  key={lang.id}
+                  className={`lang-option ${language === lang.id ? 'active' : ''}`}
+                  onClick={() => handleLanguageChange(lang.id)}
+                >
+                  <img src={lang.flagUrl} alt={lang.label} className="flag-img-small" />
+                  <span className="lang-label">{lang.label}</span>
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </header>

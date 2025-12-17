@@ -11,10 +11,26 @@
 
 /* Trade Form */
 .trade-form {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+}
+
+.trade-form-content {
   padding: 16px;
+  padding-bottom: 8px;
   display: flex;
   flex-direction: column;
   gap: 16px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.trade-form-actions {
+  padding: 8px 16px 16px;
+  background-color: var(--bg-secondary);
+  border-top: 1px solid var(--border-color);
 }
 
 /* Order Type Selector */
@@ -339,6 +355,284 @@
 
 .trade-btn.sell:hover {
   background-color: var(--accent-red-hover);
+}
+
+/* ===== Investment Section Panel ===== */
+.invest-section-panel {
+  background-color: var(--bg-tertiary);
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.invest-section-panel .invest-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.invest-section-panel .invest-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.invest-section-panel .invest-margin {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.invest-section-panel .invest-input-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.invest-section-panel .invest-input-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 0 10px;
+}
+
+.invest-section-panel .invest-input-wrapper:focus-within {
+  border-color: var(--accent-blue);
+}
+
+.invest-section-panel .invest-input {
+  flex: 1;
+  padding: 10px 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  background: transparent;
+  border: none;
+  outline: none;
+  -moz-appearance: textfield;
+}
+
+.invest-section-panel .invest-input::-webkit-outer-spin-button,
+.invest-section-panel .invest-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.invest-section-panel .invest-currency {
+  font-size: 13px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.invest-section-panel .invest-percent {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent-blue);
+  min-width: 40px;
+  text-align: right;
+}
+
+.invest-section-panel .invest-slider-wrapper {
+  position: relative;
+  height: 20px;
+  margin-bottom: 12px;
+}
+
+.invest-section-panel .invest-slider {
+  position: absolute;
+  width: 100%;
+  height: 20px;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.invest-section-panel .slider-track {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 100%;
+  height: 6px;
+  background-color: var(--bg-hover);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.invest-section-panel .slider-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-blue), var(--accent-green));
+  border-radius: 3px;
+  transition: width 0.1s ease;
+}
+
+.invest-section-panel .invest-percent-btns {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.invest-section-panel .percent-btn {
+  flex: 1;
+  padding: 8px 4px;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: all 0.2s ease;
+}
+
+.invest-section-panel .percent-btn:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.invest-section-panel .percent-btn.active {
+  background-color: var(--accent-blue-bg);
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+}
+
+.invest-section-panel .invest-pnl {
+  display: flex;
+  gap: 8px;
+}
+
+.invest-section-panel .pnl-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px;
+  background-color: var(--bg-secondary);
+  border-radius: 6px;
+}
+
+.invest-section-panel .pnl-label {
+  font-size: 10px;
+  color: var(--text-secondary);
+}
+
+.invest-section-panel .pnl-value {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.invest-section-panel .pnl-item.profit .pnl-value {
+  color: var(--accent-green);
+}
+
+.invest-section-panel .pnl-item.loss .pnl-value {
+  color: var(--accent-red);
+}
+
+/* ===== TP/SL Section ===== */
+.tpsl-section {
+  padding: 12px;
+  background-color: var(--bg-tertiary);
+  border-radius: 10px;
+}
+
+.tpsl-columns {
+  display: flex;
+  gap: 10px;
+}
+
+.tpsl-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.tpsl-column .tpsl-label {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.tpsl-input {
+  width: 100%;
+  padding: 10px;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+  transition: border-color 0.2s ease;
+}
+
+.tpsl-input:focus {
+  outline: none;
+  border-color: var(--accent-blue);
+}
+
+.tpsl-input::placeholder {
+  color: var(--text-muted);
+}
+
+/* PnL Box */
+.pnl-box {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px;
+  background-color: var(--bg-secondary);
+  border-radius: 6px;
+}
+
+.pnl-box .pnl-label {
+  font-size: 10px;
+  color: var(--text-secondary);
+}
+
+.pnl-box .pnl-value {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.pnl-box.profit .pnl-value {
+  color: var(--accent-green);
+}
+
+.pnl-box.loss .pnl-value {
+  color: var(--accent-red);
+}
+
+/* Pulse animation for copied signal */
+@keyframes pulse-green {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(0, 176, 103, 0.7);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 20px 10px rgba(0, 176, 103, 0.3);
+    transform: scale(1.02);
+  }
+}
+
+@keyframes pulse-red {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(255, 77, 79, 0.7);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 20px 10px rgba(255, 77, 79, 0.3);
+    transform: scale(1.02);
+  }
+}
+
+.trade-btn.buy.pulse {
+  animation: pulse-green 1s ease-in-out infinite;
+}
+
+.trade-btn.sell.pulse {
+  animation: pulse-red 1s ease-in-out infinite;
 }
 
 /* ===== Responsive ===== */
